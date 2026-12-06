@@ -1,0 +1,65 @@
+version: "v0.4"
+project:
+  name: "auric-propriete-determinants-1902"
+  description: "Lean 4 (v4.36.0) formalization of Sur une propri\u00e9t\u00e9 tr\u00e8s g\u00e9n\u00e9rale des d\u00e9terminants"
+  authors:
+    - "Formal Papers Project"
+  license: "Apache-2.0"
+sources:
+  - title: "Sur une propri\u00e9t\u00e9 tr\u00e8s g\u00e9n\u00e9rale des d\u00e9terminants"
+    authors:
+      - "A. Auric"
+    id: "auric-propriete-determinants-1902"
+    type: "article"
+    relationship: "formalizes"
+    license: "LicenseRef-PublicDomain"
+    author_endorsement: "n/a"
+    year: 1902
+    url: "https://doi.org/10.24033/bsmf.670"
+    source_category: "journals"
+    doi: "10.24033/bsmf.670"
+    venue: "Bulletin de la Societe Mathematique de France, tome 30 (1902), p. 177-179"
+    note: "Public domain in the United States: first published 1902, before 1931 (US copyright term expired)."
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini"
+status:
+  scope: "complete"
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "auricT_eq_minor_ratio"
+      file: "Papers/auric_propriete_determinants_1902/Main.lean"
+      sorry_count: 0
+    - declaration: "auric_general_determinant_identity"
+      file: "Papers/auric_propriete_determinants_1902/Main.lean"
+      sorry_count: 0
+    - declaration: "solution_eq_sum_auricT"
+      file: "Papers/auric_propriete_determinants_1902/Main.lean"
+      sorry_count: 0
+    - declaration: "thetaRhs_eq_sum"
+      file: "Papers/auric_propriete_determinants_1902/Main.lean"
+      sorry_count: 0
+    - declaration: "theta_eq_compAlternatingSum_auricT"
+      file: "Papers/auric_propriete_determinants_1902/Main.lean"
+      sorry_count: 0
+    - declaration: "auricT_theta_orthogonality"
+      file: "Papers/auric_propriete_determinants_1902/Main.lean"
+      sorry_count: 0
+    - declaration: "auric_case_k_eq_two_ratio"
+      file: "Papers/auric_propriete_determinants_1902/Main.lean"
+      sorry_count: 0
+    - declaration: "auric_case_k_eq_two_minors"
+      file: "Papers/auric_propriete_determinants_1902/Main.lean"
+      sorry_count: 0
+    - declaration: "auric_case_k_eq_two_det"
+      file: "Papers/auric_propriete_determinants_1902/Main.lean"
+      sorry_count: 0
+review:
+  status: "agent-reviewed"

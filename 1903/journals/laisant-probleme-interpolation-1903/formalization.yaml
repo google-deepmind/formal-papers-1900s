@@ -1,0 +1,59 @@
+version: "v0.4"
+project:
+  name: "laisant-probleme-interpolation-1903"
+  description: "Lean 4 (v4.36.0) formalization of Note sur un probl\u00e8me d\u2019interpolation"
+  authors:
+    - "Formal Papers Project"
+  license: "Apache-2.0"
+sources:
+  - title: "Note sur un probl\u00e8me d\u2019interpolation"
+    authors:
+      - "Charles-Ange Laisant"
+    id: "laisant-probleme-interpolation-1903"
+    type: "article"
+    relationship: "formalizes"
+    license: "LicenseRef-PublicDomain"
+    author_endorsement: "n/a"
+    year: 1903
+    url: "https://doi.org/10.24033/bsmf.685"
+    source_category: "journals"
+    doi: "10.24033/bsmf.685"
+    venue: "Bulletin de la Societe Mathematique de France, tome 31 (1903), p. 66-68"
+    note: "Public domain in the United States: first published 1903, before 1931 (US copyright term expired)."
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini"
+status:
+  scope: "complete"
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.laisant_probleme_interpolation_1903.doubleAreaFunc_eq"
+      file: "Papers/laisant_probleme_interpolation_1903/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.laisant_probleme_interpolation_1903.laisant_reduction_forward"
+      file: "Papers/laisant_probleme_interpolation_1903/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.laisant_probleme_interpolation_1903.laisant_reduction_backward"
+      file: "Papers/laisant_probleme_interpolation_1903/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.laisant_probleme_interpolation_1903.laisant_bijection"
+      file: "Papers/laisant_probleme_interpolation_1903/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.laisant_probleme_interpolation_1903.exists_polynomial_problemA"
+      file: "Papers/laisant_probleme_interpolation_1903/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.laisant_probleme_interpolation_1903.exists_polynomial_areaMoment_solution"
+      file: "Papers/laisant_probleme_interpolation_1903/Main.lean"
+      sorry_count: 0
+    - declaration: "Papers.laisant_probleme_interpolation_1903.nonvacuity_linear_witness"
+      file: "Papers/laisant_probleme_interpolation_1903/Main.lean"
+      sorry_count: 0
+review:
+  status: "agent-reviewed"
