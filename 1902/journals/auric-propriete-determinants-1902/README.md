@@ -1,5 +1,7 @@
 # Sur une propriété très générale des déterminants
 
+> This formalization is of the published version of the paper (DOI `10.24033/bsmf.670`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of A. Auric, *Sur une propriété très générale des déterminants*,
 *Bulletin de la Société Mathématique de France*, tome 30 (1902), pp. 177–179
 (DOI: `10.24033/bsmf.670`; public domain).

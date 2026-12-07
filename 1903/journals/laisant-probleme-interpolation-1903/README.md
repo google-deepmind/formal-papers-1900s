@@ -1,5 +1,7 @@
 # Note sur un problème d’interpolation
 
+> This formalization is of the published version of the paper (DOI `10.24033/bsmf.685`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Charles-Ange Laisant's 1903 note *"Note sur un problème d'interpolation"*, *Bulletin de la Société Mathématique de France*, tome 31 (1903), pp. 66–68 (DOI: `10.24033/bsmf.685`, Public Domain).
 
 Laisant reduces the problem of finding a curve $y = f(x)$ from prescribed areas $F(a_i) = \int_0^{a_i} f(t)\,dt$ and first moments $G(a_i) = \int_0^{a_i} t f(t)\,dt$ at abscissas $a_1, \dots, a_n$ to first-order Hermite interpolation (Problem `(a)`) for the auxiliary function $S(x) = \int_0^x F(t)\,dt = x F(x) - G(x)$, recovering $f(x) = S''(x)$.
