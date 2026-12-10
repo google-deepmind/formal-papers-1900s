@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "hardy-mendelian-proportions-1908"
+  description: "Lean 4 (v4.36.0) formalization of Mendelian Proportions in a Mixed Population"
+  authors:
+    - "The Formal Papers contributors"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Mendelian Proportions in a Mixed Population"
+    authors:
+      - "G. H. Hardy"
+    id: "hardy-mendelian-proportions-1908"
+    type: "article"
+    relationship: "formalizes"
+    license: "LicenseRef-PublicDomain"
+    author_endorsement: "n/a"
+    year: 1908
+    url: "https://doi.org/10.1126/science.28.706.49"
+    source_category: "journals"
+    doi: "10.1126/science.28.706.49"
+    venue: "Science, New Series, vol. 28, no. 706 (10 July 1908), p. 49-50"
+    note: "Public domain in the United States: first published 1908, before 1931 (US copyright term expired). The author died in 1947, so the work is also out of copyright in life+70 jurisdictions."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Claude"
+
+status:
+  scope: "complete"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "sum_weight_mul_weight_mul_offspring"
+      file: "Papers/hardy_mendelian_proportions_1908/Main.lean"
+      sorry_count: 0
+    - declaration: "Distribution.sameRatio_next_iff"
+      file: "Papers/hardy_mendelian_proportions_1908/Main.lean"
+      sorry_count: 0
+    - declaration: "Distribution.isStable_next"
+      file: "Papers/hardy_mendelian_proportions_1908/Main.lean"
+      sorry_count: 0
+    - declaration: "Distribution.sameRatio_next_next"
+      file: "Papers/hardy_mendelian_proportions_1908/Main.lean"
+      sorry_count: 0
+    - declaration: "brachydactyly_dominant"
+      file: "Papers/hardy_mendelian_proportions_1908/Main.lean"
+      sorry_count: 0
+    - declaration: "brachydactyly_recessive"
+      file: "Papers/hardy_mendelian_proportions_1908/Main.lean"
+      sorry_count: 0
+    - declaration: "Distribution.abs_next_sub_le"
+      file: "Papers/hardy_mendelian_proportions_1908/Main.lean"
+      sorry_count: 0
+
+review:
+  status: "agent-reviewed"
