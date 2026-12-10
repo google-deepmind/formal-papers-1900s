@@ -154,7 +154,7 @@ theorem sum_offspring (g₁ g₂ : Genotype) : ∑ g, offspring (K := K) g₁ g�
     have : (4 : K) = 2 * 2 := by norm_num
     rw [this]
     exact mul_ne_zero h2 h2
-  cases g₁ <;> cases g₂ <;> simp [sum_genotype, offspring] <;> field_simp <;> norm_num
+  cases g₁ <;> cases g₂ <;> simp only [sum_genotype, offspring] <;> field_simp <;> norm_num
 
 /-- **The multiplication table** (Hardy 1908, p. 49). When mating is random, the sexes are evenly
 distributed among the three varieties and all are equally fertile, the pairs of parents of
@@ -168,7 +168,7 @@ theorem sum_weight_mul_weight_mul_offspring (d : Distribution K) (g : Genotype) 
     rw [this]
     exact mul_ne_zero h2 h2
   cases g <;>
-    simp [sum_genotype, offspring, Distribution.weight, Distribution.next] <;>
+    simp only [sum_genotype, offspring, Distribution.weight, Distribution.next] <;>
     field_simp <;> ring
 
 end NextGeneration
@@ -221,6 +221,12 @@ theorem IsStable.next_eq {d : Distribution K} (h : d.IsStable) :
   · linear_combination h
   · linear_combination -h
   · linear_combination h
+
+/-- A stable distribution normalized to `p + 2q + r = 1` is reproduced exactly. -/
+theorem IsStable.next_eq_self {d : Distribution K} (h : d.IsStable) (h1 : d.total = 1) :
+    d.next = d := by
+  rw [h.next_eq, h1]
+  ext <;> simp
 
 /-- "The distribution will in any case continue unchanged after the second generation"
 (Hardy 1908, p. 49): for a population of nonzero size, the third generation is distributed as the
@@ -333,11 +339,18 @@ namespace Distribution
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- A product is small when one factor is small and the other is bounded. -/
-private theorem abs_mul_le_of_le {x y c m : K} (hx : |x| ≤ c) (hy0 : 0 ≤ y) (hy : y ≤ m) :
-    |x * y| ≤ c * m := by
-  rw [abs_mul, abs_of_nonneg hy0]
-  exact mul_le_mul hx hy hy0 ((abs_nonneg x).trans hx)
+/-- Products of nearby factors in `[0, 1]` are nearby. -/
+private theorem abs_mul_sub_mul_le {x₁ y₁ x₂ y₂ ε : K} (hx : |x₁ - x₂| ≤ ε) (hy : |y₁ - y₂| ≤ ε)
+    (hy0 : 0 ≤ y₁) (hy1 : y₁ ≤ 1) (hx0 : 0 ≤ x₂) (hx1 : x₂ ≤ 1) :
+    |x₁ * y₁ - x₂ * y₂| ≤ 2 * ε := by
+  have h : x₁ * y₁ - x₂ * y₂ = (x₁ - x₂) * y₁ + (y₁ - y₂) * x₂ := by ring
+  have hε : 0 ≤ ε := (abs_nonneg _).trans hx
+  rw [h]
+  calc |(x₁ - x₂) * y₁ + (y₁ - y₂) * x₂| ≤ |(x₁ - x₂) * y₁| + |(y₁ - y₂) * x₂| := abs_add_le _ _
+    _ = |x₁ - x₂| * y₁ + |y₁ - y₂| * x₂ := by
+      rw [abs_mul, abs_mul, abs_of_nonneg hy0, abs_of_nonneg hx0]
+    _ ≤ ε * 1 + ε * 1 := add_le_add (mul_le_mul hx hy1 hy0 hε) (mul_le_mul hy hx1 hx0 hε)
+    _ = 2 * ε := by ring
 
 /-- **Stability** (Hardy 1908, p. 50). Let `d` be a stable distribution, normalized so that
 `p + 2q + r = 1`, and let `e` be a normalized distribution of nonnegative numbers that deviates
@@ -349,20 +362,7 @@ theorem abs_next_sub_le {d e : Distribution K} {δ : K} (hd : d.IsStable) (hd1 :
     (he1 : e.total = 1) (hep : 0 ≤ e.p) (heq : 0 ≤ e.q) (her : 0 ≤ e.r)
     (hp : |e.p - d.p| ≤ δ) (hq : |e.q - d.q| ≤ δ) (hr : |e.r - d.r| ≤ δ) :
     |e.next.p - d.p| ≤ 4 * δ ∧ |e.next.q - d.q| ≤ 4 * δ ∧ |e.next.r - d.r| ≤ 4 * δ := by
-  have hnext := hd.next_eq
-  rw [hd1] at hnext
-  have hdp' : d.p = (d.p + d.q) ^ 2 := by
-    have := congrArg Distribution.p hnext
-    simp only [next, one_mul] at this
-    exact this.symm
-  have hdq' : d.q = (d.p + d.q) * (d.q + d.r) := by
-    have := congrArg Distribution.q hnext
-    simp only [next, one_mul] at this
-    exact this.symm
-  have hdr' : d.r = (d.q + d.r) ^ 2 := by
-    have := congrArg Distribution.r hnext
-    simp only [next, one_mul] at this
-    exact this.symm
+  have hself := hd.next_eq_self hd1
   simp only [total] at hd1 he1
   -- Write `a = p + q` and `b = q + r` for the two gamete frequencies; `a + b = 1`.
   have ha : |(e.p + e.q) - (d.p + d.q)| ≤ 2 * δ := by
@@ -373,36 +373,15 @@ theorem abs_next_sub_le {d e : Distribution K} {δ : K} (hd : d.IsStable) (hd1 :
     have h : (e.q + e.r) - (d.q + d.r) = (e.q - d.q) + (e.r - d.r) := by ring
     rw [h]
     exact (abs_add_le _ _).trans (by linarith)
-  refine ⟨?_, ?_, ?_⟩
-  · have h : e.next.p - d.p =
-        ((e.p + e.q) - (d.p + d.q)) * ((e.p + e.q) + (d.p + d.q)) := by
-      simp only [next]
-      linear_combination -hdp'
-    rw [h]
-    calc |((e.p + e.q) - (d.p + d.q)) * ((e.p + e.q) + (d.p + d.q))| ≤ 2 * δ * 2 :=
-          abs_mul_le_of_le ha (by linarith) (by linarith)
-      _ = 4 * δ := by ring
-  · have h : e.next.q - d.q = ((e.p + e.q) - (d.p + d.q)) * (e.q + e.r) +
-        ((e.q + e.r) - (d.q + d.r)) * (d.p + d.q) := by
-      simp only [next]
-      linear_combination -hdq'
-    rw [h]
-    calc |((e.p + e.q) - (d.p + d.q)) * (e.q + e.r) +
-          ((e.q + e.r) - (d.q + d.r)) * (d.p + d.q)| ≤
-          |((e.p + e.q) - (d.p + d.q)) * (e.q + e.r)| +
-            |((e.q + e.r) - (d.q + d.r)) * (d.p + d.q)| := abs_add_le _ _
-      _ ≤ 2 * δ * 1 + 2 * δ * 1 := add_le_add
-          (abs_mul_le_of_le ha (by linarith) (by linarith))
-          (abs_mul_le_of_le hb (by linarith) (by linarith))
-      _ = 4 * δ := by ring
-  · have h : e.next.r - d.r =
-        ((e.q + e.r) - (d.q + d.r)) * ((e.q + e.r) + (d.q + d.r)) := by
-      simp only [next]
-      linear_combination -hdr'
-    rw [h]
-    calc |((e.q + e.r) - (d.q + d.r)) * ((e.q + e.r) + (d.q + d.r))| ≤ 2 * δ * 2 :=
-          abs_mul_le_of_le hb (by linarith) (by linarith)
-      _ = 4 * δ := by ring
+  have key (x₁ y₁ x₂ y₂ : K) (hx : |x₁ - x₂| ≤ 2 * δ) (hy : |y₁ - y₂| ≤ 2 * δ)
+      (hy0 : 0 ≤ y₁) (hy1 : y₁ ≤ 1) (hx0 : 0 ≤ x₂) (hx1 : x₂ ≤ 1) :
+      |x₁ * y₁ - x₂ * y₂| ≤ 4 * δ :=
+    (abs_mul_sub_mul_le hx hy hy0 hy1 hx0 hx1).trans_eq (by ring)
+  rw [← hself]
+  simp only [next, pow_two]
+  exact ⟨key _ _ _ _ ha ha (by linarith) (by linarith) (by linarith) (by linarith),
+    key _ _ _ _ ha hb (by linarith) (by linarith) (by linarith) (by linarith),
+    key _ _ _ _ hb hb (by linarith) (by linarith) (by linarith) (by linarith)⟩
 
 end Distribution
 
