@@ -39,8 +39,9 @@ linearly ordered field `K` under the standard Lean axioms (`propext`, `Classical
   distribution continues unchanged after the second generation (p. 49).
 - `brachydactyly_next`, `brachydactyly_dominant`, `brachydactyly_recessive`: Hardy's numerical
   instance `1 : 0 : 10000` (p. 49).
-- `dominantFraction_next`, `recessiveFraction_next`: in a stable distribution neither a dominant
-  nor a recessive character changes its proportion (p. 49).
+- `dominantFraction_next`, `pureFraction_next`: in a stable distribution neither a dominant
+  character nor a recessive one, which shows only in the pure variety `AA`, changes its
+  proportion (p. 49).
 - `abs_next_sub_le`: a small deviation from a stable distribution gives, at the next generation,
   a stable distribution differing but slightly from the original (p. 50).
 - `isStable_one_two_one`: the ratio `1 : 2 : 1` is stable (postscript, p. 50).
@@ -115,9 +116,11 @@ second is a nonzero multiple of the first (Hardy 1908, p. 49). -/
 dominants and heterozygotes together. -/
 @[expose] def dominantFraction (d : Distribution K) : K := (d.p + 2 * d.q) / d.total
 
-/-- The proportion of the population showing the character `A` when `A` is recessive: pure
-`AA` individuals only. -/
-@[expose] def recessiveFraction (d : Distribution K) : K := d.p / d.total
+/-- The proportion of pure `AA` individuals. This is the proportion of the population showing
+the character `A` in Hardy's second case, where `A` "were recessive" and so shows only in the
+pure variety; the distribution `p : 2q : r` is the same in both of his cases (Hardy 1908,
+p. 49). It is not the proportion of the variety `aa`, which is `r / (p + 2q + r)`. -/
+@[expose] def pureFraction (d : Distribution K) : K := d.p / d.total
 
 end Distribution
 
@@ -244,11 +247,11 @@ theorem IsStable.dominantFraction_next {d : Distribution K} (h : d.IsStable) (hd
   rw [dominantFraction, dominantFraction, total_next, h.next_eq]
   field_simp
 
-/-- In a stable distribution of nonzero size a recessive character keeps its proportion: it does
-not "tend to die out" (Hardy 1908, p. 49). -/
-theorem IsStable.recessiveFraction_next {d : Distribution K} (h : d.IsStable) (hd : d.total ≠ 0) :
-    d.next.recessiveFraction = d.recessiveFraction := by
-  rw [recessiveFraction, recessiveFraction, total_next, h.next_eq]
+/-- In a stable distribution of nonzero size the pure variety `AA`, and so a character `A` that
+is recessive, keeps its proportion: it does not "tend to die out" (Hardy 1908, p. 49). -/
+theorem IsStable.pureFraction_next {d : Distribution K} (h : d.IsStable) (hd : d.total ≠ 0) :
+    d.next.pureFraction = d.pureFraction := by
+  rw [pureFraction, pureFraction, total_next, h.next_eq]
   field_simp
 
 /-- From the second generation on, the proportion of a dominant character is constant. -/
@@ -256,10 +259,11 @@ theorem dominantFraction_next_next {d : Distribution K} (hd : d.total ≠ 0) :
     d.next.next.dominantFraction = d.next.dominantFraction :=
   d.isStable_next.dominantFraction_next (by rw [total_next]; exact pow_ne_zero 2 hd)
 
-/-- From the second generation on, the proportion of a recessive character is constant. -/
-theorem recessiveFraction_next_next {d : Distribution K} (hd : d.total ≠ 0) :
-    d.next.next.recessiveFraction = d.next.recessiveFraction :=
-  d.isStable_next.recessiveFraction_next (by rw [total_next]; exact pow_ne_zero 2 hd)
+/-- From the second generation on, the proportion of the pure variety `AA`, and so of a
+character `A` that is recessive, is constant. -/
+theorem pureFraction_next_next {d : Distribution K} (hd : d.total ≠ 0) :
+    d.next.next.pureFraction = d.next.pureFraction :=
+  d.isStable_next.pureFraction_next (by rw [total_next]; exact pow_ne_zero 2 hd)
 
 end Distribution
 
@@ -301,12 +305,12 @@ theorem brachydactyly_dominant_approx :
 /-- "If, on the other hand, brachydactyly were recessive, the proportion in the second generation
 would be `1 : 100,020,001`" (Hardy 1908, p. 49). -/
 theorem brachydactyly_recessive :
-    brachydactyly.next.recessiveFraction = 1 / 100020001 := by
-  norm_num [brachydactyly_next, Distribution.recessiveFraction, Distribution.total]
+    brachydactyly.next.pureFraction = 1 / 100020001 := by
+  norm_num [brachydactyly_next, Distribution.pureFraction, Distribution.total]
 
 /-- "... or practically `1 : 100,000,000`" (Hardy 1908, p. 49). -/
 theorem brachydactyly_recessive_approx :
-    |brachydactyly.next.recessiveFraction - 1 / 100000000| < 1 / 100000000000 := by
+    |brachydactyly.next.pureFraction - 1 / 100000000| < 1 / 100000000000 := by
   rw [brachydactyly_recessive]
   norm_num [abs_lt]
 
@@ -320,8 +324,8 @@ theorem brachydactyly_dominant_next :
 /-- "This proportion would afterwards have no tendency to decrease" (Hardy 1908, p. 49): in the
 third generation the recessive proportion is still `1 : 100,020,001`. -/
 theorem brachydactyly_recessive_next :
-    brachydactyly.next.next.recessiveFraction = 1 / 100020001 := by
-  rw [Distribution.recessiveFraction_next_next (by norm_num [brachydactyly, Distribution.total]),
+    brachydactyly.next.next.pureFraction = 1 / 100020001 := by
+  rw [Distribution.pureFraction_next_next (by norm_num [brachydactyly, Distribution.total]),
     brachydactyly_recessive]
 
 /-- Mr. Yule's expectation of "three brachydactylous persons to one normal" fails: the stable

@@ -27,7 +27,7 @@ heterozygotes and pure recessives is a `Distribution K` over a field `K`.
 | `p = 1`, `q = 0`, `r = 10,000` gives `p₁ = 1`, `q₁ = 10,000`, `r₁ = 100,000,000` (p. 49) | `brachydactyly`, `brachydactyly_next` |
 | Dominant case: `20,001 : 100,020,001`, "practically `2 : 10,000`, twice that in the first generation" (p. 49) | `brachydactyly_dominant`, `brachydactyly_dominant_approx` |
 | Recessive case: `1 : 100,020,001`, "practically `1 : 100,000,000`" (p. 49) | `brachydactyly_recessive`, `brachydactyly_recessive_approx` |
-| "No tendency whatever to increase" / "no tendency to decrease" (p. 49) | `Distribution.IsStable.dominantFraction_next`, `Distribution.IsStable.recessiveFraction_next`, `brachydactyly_dominant_next`, `brachydactyly_recessive_next` |
+| "No tendency whatever to increase" / "no tendency to decrease" (p. 49) | `Distribution.IsStable.dominantFraction_next`, `Distribution.IsStable.pureFraction_next`, `brachydactyly_dominant_next`, `brachydactyly_recessive_next` |
 | Yule's "three brachydactylous persons to one normal" is groundless (p. 49) | `brachydactyly_dominant_ne_three_quarters` |
 | Small deviations give "a new 'stable' distribution differing but slightly from the original" (p. 50) | `Distribution.abs_next_sub_le` |
 | "The 'stability' of the particular ratio `1 : 2 : 1`" (postscript, p. 50) | `isStable_one_two_one` |
@@ -66,5 +66,11 @@ the stability estimate); the numerical instance is over `ℚ`.
   stable one by at most `δ` in each of `p`, `q`, `r`, then its next generation, which is stable
   by `isStable_next`, deviates from the original by at most `4δ`. The constant `4` is what the
   proof gives; the letter states no constant.
+- **The recessive case (p. 49).** Hardy keeps the same population `1 : 0 : 10,000` and the
+  same letter `A` for brachydactyly in both of his cases. If brachydactyly "were recessive" it
+  shows only in the pure variety `AA`, whose proportion in the second generation is
+  `p₁ / (p₁ + 2q₁ + r₁) = 1 / 100,020,001`. `Distribution.pureFraction` is therefore
+  `p / (p + 2q + r)`, the proportion of `AA`, and not the proportion `r / (p + 2q + r)` of the
+  variety `aa`; in particular `dominantFraction + pureFraction` is not `1`.
 - **Not formalized.** The closing remarks on non-random mating, sex-linked characters and
   differential fertility, which Hardy sets aside as "irrelevant to the simple issue".
