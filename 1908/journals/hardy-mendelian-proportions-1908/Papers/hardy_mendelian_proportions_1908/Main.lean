@@ -42,6 +42,8 @@ linearly ordered field `K` under the standard Lean axioms (`propext`, `Classical
 - `dominantFraction_next`, `pureFraction_next`: in a stable distribution neither a dominant
   character nor a recessive one, which shows only in the pure variety `AA`, changes its
   proportion (p. 49).
+- `recessiveFraction_next`: nor does the recessive character `a`, which shows in the variety
+  `aa`, when `A` is dominant (p. 49).
 - `abs_next_sub_le`: a small deviation from a stable distribution gives, at the next generation,
   a stable distribution differing but slightly from the original (p. 50).
 - `isStable_one_two_one`: the ratio `1 : 2 : 1` is stable (postscript, p. 50).
@@ -121,6 +123,16 @@ the character `A` in Hardy's second case, where `A` "were recessive" and so show
 pure variety; the distribution `p : 2q : r` is the same in both of his cases (Hardy 1908,
 p. 49). It is not the proportion of the variety `aa`, which is `r / (p + 2q + r)`. -/
 @[expose] def pureFraction (d : Distribution K) : K := d.p / d.total
+
+/-- The proportion of pure recessives `aa`: the proportion of the population showing the
+recessive character `a` when `A` is dominant. -/
+@[expose] def recessiveFraction (d : Distribution K) : K := d.r / d.total
+
+/-- When `A` is dominant, every individual shows either `A` or the recessive character `a`. -/
+theorem dominantFraction_add_recessiveFraction {d : Distribution K} (hd : d.total ≠ 0) :
+    d.dominantFraction + d.recessiveFraction = 1 := by
+  rw [dominantFraction, recessiveFraction, ← add_div]
+  exact div_self hd
 
 end Distribution
 
@@ -254,6 +266,14 @@ theorem IsStable.pureFraction_next {d : Distribution K} (h : d.IsStable) (hd : d
   rw [pureFraction, pureFraction, total_next, h.next_eq]
   field_simp
 
+/-- In a stable distribution of nonzero size the recessive character `a`, shown by the pure
+recessives `aa`, keeps its proportion: "a recessive" does not "tend to die out" (Hardy 1908,
+p. 49). -/
+theorem IsStable.recessiveFraction_next {d : Distribution K} (h : d.IsStable) (hd : d.total ≠ 0) :
+    d.next.recessiveFraction = d.recessiveFraction := by
+  rw [recessiveFraction, recessiveFraction, total_next, h.next_eq]
+  field_simp
+
 /-- From the second generation on, the proportion of a dominant character is constant. -/
 theorem dominantFraction_next_next {d : Distribution K} (hd : d.total ≠ 0) :
     d.next.next.dominantFraction = d.next.dominantFraction :=
@@ -264,6 +284,11 @@ character `A` that is recessive, is constant. -/
 theorem pureFraction_next_next {d : Distribution K} (hd : d.total ≠ 0) :
     d.next.next.pureFraction = d.next.pureFraction :=
   d.isStable_next.pureFraction_next (by rw [total_next]; exact pow_ne_zero 2 hd)
+
+/-- From the second generation on, the proportion of the pure recessives `aa` is constant. -/
+theorem recessiveFraction_next_next {d : Distribution K} (hd : d.total ≠ 0) :
+    d.next.next.recessiveFraction = d.next.recessiveFraction :=
+  d.isStable_next.recessiveFraction_next (by rw [total_next]; exact pow_ne_zero 2 hd)
 
 end Distribution
 
