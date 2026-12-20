@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "einstein-traegheit-energieinhalt-1905"
+  description: "Lean 4 (v4.36.0) formalization of Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?"
+  authors:
+    - "The Formal Papers contributors"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?"
+    authors:
+      - "A. Einstein"
+    id: "einstein-traegheit-energieinhalt-1905"
+    type: "article"
+    relationship: "formalizes"
+    license: "LicenseRef-PublicDomain"
+    author_endorsement: "n/a"
+    year: 1905
+    url: "https://doi.org/10.1002/andp.19053231314"
+    source_category: "journals"
+    doi: "10.1002/andp.19053231314"
+    venue: "Annalen der Physik, 4. Folge, Band 18 (1905), p. 639-641"
+    note: "Public domain in the United States: first published 1905, before 1931 (US copyright term expired). The author died in 1955, so the work is also out of copyright in life+70 jurisdictions."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Claude"
+
+status:
+  scope: "complete"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "transformedEnergy_add_opposite"
+      file: "Papers/einstein_traegheit_energieinhalt_1905/Main.lean"
+      sorry_count: 0
+    - declaration: "energy_sub_energy"
+      file: "Papers/einstein_traegheit_energieinhalt_1905/Main.lean"
+      sorry_count: 0
+    - declaration: "kineticEnergy_sub"
+      file: "Papers/einstein_traegheit_energieinhalt_1905/Main.lean"
+      sorry_count: 0
+    - declaration: "kineticEnergyLoss_eq_electronKineticEnergy"
+      file: "Papers/einstein_traegheit_energieinhalt_1905/Main.lean"
+      sorry_count: 0
+    - declaration: "le_kineticEnergyLoss_sub"
+      file: "Papers/einstein_traegheit_energieinhalt_1905/Main.lean"
+      sorry_count: 0
+    - declaration: "kineticEnergyLoss_sub_le"
+      file: "Papers/einstein_traegheit_energieinhalt_1905/Main.lean"
+      sorry_count: 0
+    - declaration: "tendsto_kineticEnergyLoss_div"
+      file: "Papers/einstein_traegheit_energieinhalt_1905/Main.lean"
+      sorry_count: 0
+    - declaration: "mass_sub_of_kineticEnergy_sub"
+      file: "Papers/einstein_traegheit_energieinhalt_1905/Main.lean"
+      sorry_count: 0
+
+review:
+  status: "agent-reviewed"
