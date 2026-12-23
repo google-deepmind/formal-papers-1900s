@@ -1,0 +1,53 @@
+version: "v0.4"
+
+project:
+  name: "galton-one-vote-one-value"
+  description: "Equal-weight votes, strict-majority objections, and Galton's central-rank rule."
+  authors:
+    - "Yuanhongde Wang"
+  license: "Apache-2.0"
+
+sources:
+  - title: "One Vote, One Value"
+    authors:
+      - "Francis Galton"
+    id: "https://doi.org/10.1038/075414a0"
+    type: "article"
+    relationship: "formalizes"
+    license: "LicenseRef-PublicDomain"
+    author_endorsement: "n/a"
+    year: 1907
+    url: "https://www.nature.com/articles/075414a0"
+    source_category: "journals"
+    doi: "10.1038/075414a0"
+    venue: "Nature 75 (28 February 1907), 414"
+    note: "Original English letter, published in 1907. Its U.S. term has expired. Galton died in 1911."
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "OpenAI GPT-6.2 Astra"
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  scope: "The mathematical assertions in the letter, with explicit treatment of ties and the even-electorate convention."
+  main_results:
+    - declaration: "Papers.galton_one_vote_one_value.unopposed_iff_interval"
+      file: "Papers/galton_one_vote_one_value/Main.lean"
+    - declaration: "Papers.galton_one_vote_one_value.odd_unique"
+      file: "Papers/galton_one_vote_one_value/Main.lean"
+    - declaration: "Papers.galton_one_vote_one_value.midpoint_unopposed"
+      file: "Papers/galton_one_vote_one_value/Main.lean"
+    - declaration: "Papers.galton_one_vote_one_value.any_mean_displacement"
+      file: "Papers/galton_one_vote_one_value/Main.lean"
+
+review:
+  status: "unchecked"
