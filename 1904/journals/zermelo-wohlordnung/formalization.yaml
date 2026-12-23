@@ -1,0 +1,57 @@
+version: "v0.4"
+
+project:
+  name: "zermelo-wohlordnung"
+  description: "The unique well-order compatible with a fixed choice assignment, constructed by gluing all compatible initial segments."
+  authors: ["Yuanhongde Wang"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Beweis, daß jede Menge wohlgeordnet werden kann. (Aus einem an Herrn Hilbert gerichteten Briefe)"
+    authors: ["Ernst Zermelo"]
+    id: "10.1007/BF01445300"
+    type: "article"
+    relationship: "formalizes"
+    license: "LicenseRef-PublicDomain"
+    author_endorsement: "n/a"
+    year: 1904
+    url: "https://doi.org/10.1007/BF01445300"
+    source_category: "journals"
+    venue: "Mathematische Annalen 59, pp. 514–516"
+    language: "de"
+
+related_formalizations:
+  - id: "10.6092/issn.1972-5787/1899"
+    name: "José Grimm's independent Coq treatment of Zermelo's theorem"
+    relationship: "independent"
+    url: "https://doi.org/10.6092/issn.1972-5787/1899"
+  - id: "https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Order/InitialSeg.lean"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/SetTheory/Cardinal/Arithmetic.lean"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["OpenAI GPT-6.2 Astra (Ultra)"]
+
+status:
+  scope: "The fixed-assignment construction in §§1–7 and the mathematical examples and cardinal consequences on p. 516."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.zermelo_wohlordnung.Segment.principal_comparison"
+      file: "Papers/zermelo_wohlordnung/Construction.lean"
+      sorry_count: 0
+    - declaration: "Papers.zermelo_wohlordnung.covered_eq_univ"
+      file: "Papers/zermelo_wohlordnung/Construction.lean"
+      sorry_count: 0
+    - declaration: "Papers.zermelo_wohlordnung.fixed_assignment"
+      file: "Papers/zermelo_wohlordnung/Consequences.lean"
+      sorry_count: 0
+    - declaration: "Papers.zermelo_wohlordnung.transfinite_corollaries"
+      file: "Papers/zermelo_wohlordnung/Consequences.lean"
+      sorry_count: 0
+
+review:
+  status: "unchecked"
