@@ -1,0 +1,74 @@
+version: "v0.4"
+
+project:
+  name: "huntington-simplified-group"
+  description: "Derivation of group closure and the independent finite and unrestricted postulate systems."
+  authors: ["Yuanhongde Wang"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Simplified definition of a group"
+    authors: ["Edward V. Huntington"]
+    id: "huntington-simplified-group-1902"
+    type: "article"
+    relationship: "formalizes"
+    license: "LicenseRef-PublicDomain"
+    author_endorsement: "n/a"
+    year: 1902
+    url: "https://doi.org/10.1090/S0002-9904-1902-00898-7"
+    doi: "10.1090/S0002-9904-1902-00898-7"
+    source_category: "journals"
+    venue: "Bulletin of the American Mathematical Society 8 (1902), no. 7, pp. 296–300"
+    language: "en"
+    note: "First published in the United States in 1902; public domain."
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["OpenAI GPT-6.2 Astra (Max)"]
+
+status:
+  scope: "Group characterization including derived closure; infinite examples; both finite definitions, their equivalence and all independence countermodels for n > 2."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.huntington_simplified_group.postulates_iff_group"
+      file: "Papers/huntington_simplified_group/Postulates.lean"
+      sorry_count: 0
+    - declaration: "Papers.huntington_simplified_group.postulates_iff_weber"
+      file: "Papers/huntington_simplified_group/Postulates.lean"
+      sorry_count: 0
+    - declaration: "Papers.huntington_simplified_group.Postulates.closed"
+      file: "Papers/huntington_simplified_group/Postulates.lean"
+      sorry_count: 0
+    - declaration: "Papers.huntington_simplified_group.Postulates.unique_solutions"
+      file: "Papers/huntington_simplified_group/Postulates.lean"
+      sorry_count: 0
+    - declaration: "Papers.huntington_simplified_group.positive_integer_projections"
+      file: "Papers/huntington_simplified_group/Models.lean"
+      sorry_count: 0
+    - declaration: "Papers.huntington_simplified_group.positive_rational_div"
+      file: "Papers/huntington_simplified_group/Models.lean"
+      sorry_count: 0
+    - declaration: "Papers.huntington_simplified_group.finite_definitions_iff"
+      file: "Papers/huntington_simplified_group/Finite.lean"
+      sorry_count: 0
+    - declaration: "Papers.huntington_simplified_group.finite_projection_models"
+      file: "Papers/huntington_simplified_group/Finite.lean"
+      sorry_count: 0
+    - declaration: "Papers.huntington_simplified_group.swappedSum_model"
+      file: "Papers/huntington_simplified_group/Finite.lean"
+      sorry_count: 0
+    - declaration: "Papers.huntington_simplified_group.unclosed_model"
+      file: "Papers/huntington_simplified_group/Finite.lean"
+      sorry_count: 0
+    - declaration: "Papers.huntington_simplified_group.infinite_countermodel"
+      file: "Papers/huntington_simplified_group/Finite.lean"
+      sorry_count: 0
+
+review:
+  status: "unchecked"
