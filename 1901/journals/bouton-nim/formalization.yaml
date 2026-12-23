@@ -1,0 +1,42 @@
+version: "v0.4"
+
+project:
+  name: "bouton-nim"
+  description: "Normal and misère Nim on finite heaps, the original unordered sample, and the 35-entry table."
+  authors: ["Yuanhongde Wang"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Nim, A Game with a Complete Mathematical Theory"
+    authors: ["Charles L. Bouton"]
+    id: "doi:10.2307/1967631"
+    type: "article"
+    relationship: "formalizes"
+    license: "LicenseRef-PublicDomain"
+    author_endorsement: "n/a"
+    year: 1901
+    doi: "10.2307/1967631"
+    url: "https://doi.org/10.2307/1967631"
+    source_category: "journals"
+    venue: "Annals of Mathematics, second series, 3 (1901–1902), pp. 35–39"
+    note: "Public-domain October 1901 article; the author died in 1922; JSTOR identifies the journal issue as public domain."
+    language: "en"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["OpenAI GPT-6.2 Astra (Max)"]
+
+status:
+  scope: "Normal/misère play for arbitrary finite lists; Theorems I and II; §3 counts, probability, and odds; §4 table and §6 endgames."
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "unchecked"
