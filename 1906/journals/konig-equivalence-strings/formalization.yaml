@@ -1,0 +1,40 @@
+version: "v0.4"
+
+project:
+  name: "Papers.konig_equivalence_strings"
+  description: "Jules König’s proof of the equivalence theorem by matching on alternating strings."
+  authors: ["Yuanhongde Wang"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Sur la théorie des ensembles"
+    authors: ["Jules König"]
+    id: "https://archive.org/details/comptesrendusheb143acad/page/n115/mode/1up"
+    type: "article"
+    relationship: "formalizes"
+    license: "LicenseRef-PublicDomain"
+    author_endorsement: "n/a"
+    url: "https://archive.org/details/comptesrendusheb143acad/page/n115/mode/1up"
+    year: 1906
+    source_category: "journals"
+    language: "fr"
+
+related_formalizations:
+  - id: "mathlib:Function.Embedding.schroeder_bernstein"
+    name: "Mathlib's fixed-point proof of the Schroeder–Bernstein theorem"
+    relationship: "independent"
+    url: "https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/SetTheory/Cardinal/SchroederBernstein.lean"
+    note: "Related theorem, not an import or a source of the alternating-string proof."
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["OpenAI GPT-6.2 Astra (Ultra)"]
+
+status:
+  scope: "The full mathematical content of pp. 110–112: equivalences onto subsets, alternating strings, their disjointness and three origins, the periodic case, and the resulting predecessor-or-successor bijection. Not a formal claim about the foundations of logic."
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "unchecked"
